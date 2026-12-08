@@ -20,17 +20,6 @@ does the same work as for queries written by hand. The
 supports next to the same operation written with the ScyllaDB driver alone: the same CQL, prepared, on the same
 connections, with rows read by the driver's own derive macros.
 
-Charybdis vs. the ScyllaDB driver alone, for 22 operations
-
-In general, the difference is noise: a few percent either way, about as much as the results change from one run to the
-next.
-
-| Operation               | Driver alone | Charybdis | Difference | Faster       |
-|-------------------------|-------------:|----------:|-----------:|--------------|
-| Find by primary key     |      19.7 µs |   19.9 µs |      +1.0% | Driver alone |
-| Custom query (100 rows) |       178 µs |    178 µs |       0.0% | Neither      |
-| Batch insert (100 rows) |       740 µs |    719 µs |      −2.8% | Charybdis    |
-
 ## Usage considerations:
 
 - Provide and expressive API for CRUD & Complex Statement operations on model as a whole
